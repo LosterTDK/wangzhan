@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>益童乐园 · 寓教于乐小游戏</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="公益学生网站，寓教于乐小游戏：数学闯关、记忆配对。">
+  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="icon" href="data:,">
+</head>
+<body>
+  <header class="site-header" role="banner">
+    <h1 aria-label="益童乐园">益童乐园</h1>
+    <p class="subtitle">寓教于乐 · 公益小游戏</p>
+    <nav aria-label="主要导航">
+      <button class="tab-btn" data-target="home" aria-controls="home" aria-selected="true">首页</button>
+      <button class="tab-btn" data-target="knowledge" aria-controls="knowledge">知识学习</button>
+      <button class="tab-btn" data-target="games" aria-controls="games">游戏中心</button>
+      <button class="tab-btn" data-target="profile" aria-controls="profile">个人中心</button>
+      <button class="tab-btn" data-target="guardian" aria-controls="guardian">家长/教师专区</button>
+      <button class="tab-btn" data-target="about" aria-controls="about">关于</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home" class="tab-panel" role="region" aria-labelledby="首页">
+      <h2>公益学习平台</h2>
+      <div class="card">
+        <p>为 6-15 岁学生提供“学习 + 趣味”融合体验。合理安排时间，保护眼睛与身心健康。</p>
+        <div class="safe-banner">合理安排时间：建议每日使用不超过 60 分钟</div>
+        <div class="profile-setup">
+          <label for="nickname">昵称：</label>
+          <input id="nickname" placeholder="输入昵称" maxlength="12">
+          <label for="grade">年级：</label>
+          <select id="grade">
+            <option value="1-2">小学低段（1-2年级）</option>
+            <option value="3-4">小学中段（3-4年级）</option>
+            <option value="5-6">小学高段（5-6年级）</option>
+            <option value="7-9">初中（7-9年级）</option>
+          </select>
+          <button id="saveProfile">保存设置</button>
+          <button id="eyeToggle">护眼模式</button>
+        </div>
+        <div class="cta">
+          <button id="goLearn">开始学习</button>
+          <button id="goGames">打开游戏中心</button>
+          <button id="goProfile">查看个人中心</button>
+        </div>
+      </div>
+      <div class="card">
+        <h3>为你推荐</h3>
+        <div id="homeRecommend" class="topic-list"></div>
+      </div>
+    </section>
+
+    <section id="knowledge" class="tab-panel" role="region" aria-labelledby="知识学习" hidden>
+      <h2>知识学习</h2>
+      <div class="controls">
+        <label for="categorySel">分类：</label>
+        <select id="categorySel">
+          <option value="all" selected>全部</option>
+          <option value="数学基础">数学基础</option>
+          <option value="语文基础">语文基础</option>
+          <option value="科普常识">科普常识</option>
+          <option value="安全与健康">安全与健康</option>
+        </select>
+      </div>
+      <div id="knowledgeList" class="topic-list"></div>
+      <div id="knowledgeArticle" class="article card" hidden>
+        <h3 id="articleTitle"></h3>
+        <div id="articleContent"></div>
+        <button id="backToList">返回列表</button>
+      </div>
+    </section>
+
+    <section id="games" class="tab-panel" role="region" aria-labelledby="游戏中心" hidden>
+      <h2>游戏中心</h2>
+      <div class="safe-banner">学习为主、适度游戏。每局 5-10 分钟，鼓励多次挑战。</div>
+      <div class="controls">
+        <button class="game-tab-btn" data-target="cn-area" aria-selected="true">语文</button>
+        <button class="game-tab-btn" data-target="math-area">数学</button>
+        <button class="game-tab-btn" data-target="en-area">英语</button>
+        <button class="game-tab-btn" data-target="sci-area">科学</button>
+      </div>
+      <section id="cn-area">
+        <div class="controls">
+          <button class="sub-game-tab-btn" data-target="cn-idiom" aria-selected="true">成语填空</button>
+          <button class="sub-game-tab-btn" data-target="cn-error">病句找茬</button>
+          <button class="sub-game-tab-btn" data-target="cn-sentence">拼句闯关</button>
+        </div>
+        <section id="cn-idiom">
+          <h2>语文 · 成语填空</h2>
+          <div class="controls">
+            <label for="idiomLevel">难度：</label>
+            <select id="idiomLevel">
+              <option value="easy">入门</option>
+              <option value="medium" selected>进阶</option>
+              <option value="hard">挑战</option>
+            </select>
+            <button id="startIdiom">开始闯关</button>
+          </div>
+          <div id="idiomArea" class="card" hidden>
+            <div class="problem"><span id="idiomQuestion">准备中…</span></div>
+            <div id="idiomOptions" class="options"></div>
+            <p id="idiomFeedback" class="feedback" aria-live="polite"></p>
+          </div>
+        </section>
+        <section id="cn-error" hidden>
+          <h2>语文 · 病句找茬</h2>
+          <div class="controls">
+            <label for="errorLevel">难度：</label>
+            <select id="errorLevel">
+              <option value="easy">入门</option>
+              <option value="medium" selected>进阶</option>
+              <option value="hard">挑战</option>
+            </select>
+            <button id="startError">开始练习</button>
+          </div>
+          <div id="errorArea" class="card" hidden>
+            <div class="problem"><span id="errorQuestion">准备中…</span></div>
+            <div id="errorOptions" class="options"></div>
+            <p id="errorFeedback" class="feedback" aria-live="polite"></p>
+          </div>
+        </section>
+        <section id="cn-sentence" hidden>
+          <h2>语文 · 拼句闯关</h2>
+          <div class="controls">
+            <label for="sentenceLevel">难度：</label>
+            <select id="sentenceLevel">
+              <option value="easy">入门</option>
+              <option value="medium" selected>进阶</option>
+              <option value="hard">挑战</option>
+            </select>
+            <button id="startSentence">开始闯关</button>
+            <button id="sentenceUndo">撤回</button>
+            <button id="sentenceReset">重开</button>
+          </div>
+          <div class="status"><span id="sentenceTarget">目标：-</span><span id="sentenceProgress">进度：0/0</span></div>
+          <div class="status"><span id="sentenceAssemble">已拼：-</span></div>
+          <div id="sentenceBank" class="options"></div>
+          <p id="sentenceFeedback" class="feedback" aria-live="polite"></p>
+        </section>
+      </section>
+
+      <section id="math-area" hidden>
+        <div class="controls">
+          <button class="sub-game-tab-btn" data-target="math-fast" aria-selected="true">速算挑战</button>
+          <button class="sub-game-tab-btn" data-target="math-pattern">图形推理</button>
+          <button class="sub-game-tab-btn" data-target="math-apply">应用题闯关</button>
+        </div>
+        <section id="math-fast">
+          <h2>数学 · 速算挑战</h2>
+          <div class="controls">
+            <label for="difficulty">难度：</label>
+            <select id="difficulty">
+              <option value="easy">小学低段（加法 1-10）</option>
+              <option value="medium">小学中段（加减 1-20）</option>
+              <option value="hard">小学高段（乘法 1-12）</option>
+            </select>
+            <label for="roundSize">题量：</label>
+            <select id="roundSize">
+              <option value="5">5</option>
+              <option value="10" selected>10</option>
+              <option value="15">15</option>
+            </select>
+            <button id="startMath">开始闯关</button>
+          </div>
+
+          <div id="mathArea" class="card" hidden>
+            <div class="status">
+              <span id="progress">第 1/10 题</span>
+              <span id="score">得分：0</span>
+            </div>
+            <div class="problem" aria-live="polite">
+              <span id="question">题目加载中…</span>
+            </div>
+            <form id="answerForm" autocomplete="off">
+              <label for="answerInput">你的答案：</label>
+              <input id="answerInput" type="number" inputmode="numeric" required>
+              <button type="submit">提交</button>
+            </form>
+            <p id="feedback" class="feedback" aria-live="polite"></p>
+          </div>
+
+          <div id="mathResult" class="card" hidden>
+            <h3>本轮结果</h3>
+            <p id="resultText"></p>
+            <button id="restartMath">再来一轮</button>
+          </div>
+        </section>
+        <section id="math-pattern" hidden>
+          <h2>数学 · 图形推理</h2>
+          <div class="controls">
+            <label for="patternLevel">难度：</label>
+            <select id="patternLevel">
+              <option value="easy">入门</option>
+              <option value="medium" selected>进阶</option>
+              <option value="hard">挑战</option>
+            </select>
+            <button id="startPattern">开始挑战</button>
+          </div>
+          <div id="patternArea" class="card" hidden>
+            <div class="problem"><span id="patternQuestion">准备中…</span></div>
+            <div id="patternOptions" class="options"></div>
+            <p id="patternFeedback" class="feedback" aria-live="polite"></p>
+          </div>
+        </section>
+        <section id="math-apply" hidden>
+          <h2>数学 · 应用题闯关</h2>
+          <div class="controls">
+            <label for="applyLevel">难度：</label>
+            <select id="applyLevel">
+              <option value="easy">入门</option>
+              <option value="medium" selected>进阶</option>
+              <option value="hard">挑战</option>
+            </select>
+            <button id="startApply">开始闯关</button>
+          </div>
+          <div id="applyArea" class="card" hidden>
+            <div class="problem"><span id="applyQuestion">准备中…</span></div>
+            <div class="status"><button id="applyHint">提示</button><button id="applyNextHint">下一步提示</button><span id="applyHintText"></span></div>
+            <form id="applyForm" autocomplete="off">
+              <label for="applyAnswer">答案：</label>
+              <input id="applyAnswer" type="number" inputmode="numeric" required>
+              <button type="submit">提交</button>
+            </form>
+            <div id="applyExplain" class="card" hidden></div>
+            <p id="applyFeedback" class="feedback" aria-live="polite"></p>
+          </div>
+        </section>
+      </section>
+
+      <section id="en-area" hidden>
+        <div class="controls">
+          <button class="sub-game-tab-btn" data-target="en-match" aria-selected="true">单词匹配</button>
+          <button class="sub-game-tab-btn" data-target="en-spell">字母拼图</button>
+          <button class="sub-game-tab-btn" data-target="en-dialog">情景对话选择</button>
+        </div>
+        <section id="en-match">
+          <h2>英语 · 单词匹配</h2>
+          <div class="controls">
+            <label for="enLevel">难度：</label>
+            <select id="enLevel">
+              <option value="easy">入门</option>
+              <option value="medium" selected>进阶</option>
+              <option value="hard">挑战</option>
+            </select>
+            <button id="startEnglish">开始游戏</button>
+          </div>
+          <div class="status">
+            <span id="enMoves">步数：0</span>
+            <span id="enTimer">用时：0s</span>
+          </div>
+          <div id="enGrid" class="grid" aria-live="polite"></div>
+          <p id="enFeedback" class="feedback" aria-live="polite"></p>
+        </section>
+        <section id="en-spell" hidden>
+          <h2>英语 · 字母拼图</h2>
+          <div class="controls">
+            <label for="spellLevel">难度：</label>
+            <select id="spellLevel">
+              <option value="easy">入门</option>
+              <option value="medium" selected>进阶</option>
+              <option value="hard">挑战</option>
+            </select>
+            <button id="startSpell">开始拼写</button>
+            <button id="spellHint">提示</button>
+            <button id="spellUndo">撤销</button>
+            <button id="spellShuffle">重排</button>
+          </div>
+          <div id="spellArea" class="card" hidden>
+            <div class="problem"><span id="spellQuestion">准备中…</span></div>
+            <div id="spellLetters" class="options"></div>
+            <div class="status"><span id="spellCurrent">当前：-</span></div>
+            <div class="status"><span id="spellHintText"></span></div>
+            <p id="spellFeedback" class="feedback" aria-live="polite"></p>
+          </div>
+        </section>
+        <section id="en-dialog" hidden>
+          <h2>英语 · 情景对话选择</h2>
+          <div class="controls">
+            <label for="dialogLevel">难度：</label>
+            <select id="dialogLevel">
+              <option value="easy">入门</option>
+              <option value="medium" selected>进阶</option>
+              <option value="hard">挑战</option>
+            </select>
+            <button id="startDialog">开始练习</button>
+            <button id="dialogSpeakQ">朗读题目</button>
+          </div>
+          <div id="dialogArea" class="card" hidden>
+            <div class="problem"><span id="dialogQuestion">准备中…</span></div>
+            <div id="dialogOptions" class="options"></div>
+            <p id="dialogFeedback" class="feedback" aria-live="polite"></p>
+          </div>
+        </section>
+      </section>
+
+      <section id="sci-area" hidden>
+        <div class="controls">
+          <button class="sub-game-tab-btn" data-target="sci-quiz" aria-selected="true">常识问答</button>
+          <button class="sub-game-tab-btn" data-target="sci-trash">垃圾分类</button>
+          <button class="sub-game-tab-btn" data-target="sci-safety">实验安全选择</button>
+        </div>
+        <section id="sci-quiz">
+          <h2>科学 · 常识问答</h2>
+          <div class="controls">
+            <label for="sciLevel">难度：</label>
+            <select id="sciLevel">
+              <option value="easy">入门</option>
+              <option value="medium" selected>进阶</option>
+              <option value="hard">挑战</option>
+            </select>
+            <button id="startScience">开始答题</button>
+          </div>
+          <div id="sciArea" class="card" hidden>
+            <div class="problem" aria-live="polite"><span id="sciQuestion">准备中…</span></div>
+            <div id="sciOptions" class="options"></div>
+            <p id="sciFeedback" class="feedback" aria-live="polite"></p>
+          </div>
+        </section>
+        <section id="sci-trash" hidden>
+          <h2>科学 · 垃圾分类</h2>
+          <div class="card">
+            <div class="bins">
+              <div class="bin" data-type="recycle">可回收物</div>
+              <div class="bin" data-type="kitchen">厨余垃圾</div>
+              <div class="bin" data-type="hazard">有害垃圾</div>
+              <div class="bin" data-type="other">其他垃圾</div>
+            </div>
+            <div id="trashItems" class="trash-items"></div>
+            <p id="trashFeedback" class="feedback" aria-live="polite"></p>
+            <button id="startTrash">开始分类</button>
+          </div>
+        </section>
+        <section id="sci-safety" hidden>
+          <h2>科学 · 实验安全选择</h2>
+          <div class="card">
+            <div class="progress"><span id="safetyProgress"></span></div>
+            <div class="status"><span id="safetyScore">安全值：0</span></div>
+            <div id="safetyArea" class="card">
+              <div class="problem"><span id="safetyQuestion">准备中…</span></div>
+              <div id="safetyOptions" class="options"></div>
+              <p id="safetyFeedback" class="feedback" aria-live="polite"></p>
+              <button id="startSafety">开始练习</button>
+            </div>
+          </div>
+        </section>
+      </section>
+    </section>
+
+    <section id="profile" class="tab-panel" role="region" aria-labelledby="个人中心" hidden>
+      <h2>个人中心</h2>
+      <div class="card">
+        <div class="status">
+          <span id="pointsTotal">积分：0</span>
+          <span id="studyTime">今日学习时长：0分钟</span>
+        </div>
+        <h3>基本信息</h3>
+        <table class="info-table">
+          <thead>
+            <tr><th>昵称</th><th>年级</th><th>积分</th><th>今日时长</th><th>勋章数</th><th>错题数</th><th>每日上限</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td id="profileNameCell">-</td>
+              <td id="profileGradeCell">-</td>
+              <td id="profilePointsCell">0</td>
+              <td id="profileMinutesCell">0分钟</td>
+              <td id="profileBadgesCell">0</td>
+              <td id="profileWrongsCell">0</td>
+              <td id="profileLimitCell">60分钟</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>勋章墙</h3>
+        <div id="badges" class="badges"></div>
+        <h3>排行榜（本地）</h3>
+        <div id="leaderboard" class="leaderboard"></div>
+        <h3>错题本</h3>
+        <div id="wrongBook" class="wrong-book"></div>
+      </div>
+    </section>
+
+    <section id="guardian" class="tab-panel" role="region" aria-labelledby="家长/教师专区" hidden>
+      <h2>家长/教师专区</h2>
+      <div id="guardianLogin" class="card">
+        <label for="guardianPwd">密码：</label>
+        <input id="guardianPwd" type="password" placeholder="输入密码">
+        <button id="guardianLoginBtn">登录</button>
+        <p class="feedback" id="guardianLoginTip"></p>
+      </div>
+      <div id="guardianPanel" class="card" hidden>
+        <h3>使用时间限制</h3>
+        <label for="dailyLimit">每日时长（分钟，默认 60）：</label>
+        <input id="dailyLimit" type="number" min="10" max="180" step="5">
+        <button id="saveDailyLimit">保存限制</button>
+        <h3>游戏管控</h3>
+        <div id="gameToggles" class="toggles"></div>
+        <h3>设置管理密码</h3>
+        <label for="guardianNewPwd">新密码：</label>
+        <input id="guardianNewPwd" type="password">
+        <button id="guardianSetPwd">设置密码</button>
+      </div>
+    </section>
+
+      <section id="about" class="tab-panel" role="region" aria-labelledby="关于" hidden>
+      <h2>关于</h2>
+      <div class="card">
+        <p>这是一个面向中小学生的公益网站，主打轻量、无广告、保护隐私。网站提供知识学习模块与寓教于乐小游戏模块。</p>
+        <ul>
+          <li>本地运行，无需联网</li>
+          <li>无数据收集，无账号登录</li>
+          <li>适配手机、平板与电脑</li>
+          <li>后续可扩展语文、英语、科学等主题</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <small>© 2025 益童乐园 · 仅用于公益与学习</small>
+  </footer>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>

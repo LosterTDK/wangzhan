@@ -1,0 +1,143 @@
+{
+  "english_pairs": {
+    "easy": [["bird","鸟"],["tree","树"],["flower","花"],["car","汽车"],["bike","自行车"],["house","房子"],["family","家庭"],["friend","朋友"],["food","食物"],["game","游戏"]],
+    "medium": [["history","历史"],["science","科学"],["nature","自然"],["health","健康"],["culture","文化"],["energy","能源"],["future","未来"],["planet","行星"],["forest","森林"],["river","河流"]],
+    "hard": [["responsibility","责任"],["communication","沟通"],["environment","环境"],["imagination","想象力"],["innovation","创新"],["sustainability","可持续性"],["motivation","动机"],["productivity","生产力"],["determination","决心"],["cooperation","合作"]]
+  },
+  "idiom_list": [
+    {"text":"家喻户晓","exp":"人人皆知"},
+    {"text":"亡羊补牢","exp":"出错后及时补救"},
+    {"text":"掩耳盗铃","exp":"自欺欺人"},
+    {"text":"画蛇添足","exp":"多此一举"},
+    {"text":"守株待兔","exp":"不劳而获的幻想"},
+    {"text":"滥竽充数","exp":"用不合格者冒充合格者"},
+    {"text":"刻舟求剑","exp":"拘泥不知变通"},
+    {"text":"愚公移山","exp":"坚定不移、坚持不懈"},
+    {"text":"自相矛盾","exp":"前后抵触"},
+    {"text":"夜郎自大","exp":"妄自尊大"},
+    {"text":"一帆风顺","exp":"旅途或事情顺利"},
+    {"text":"一叶知秋","exp":"从小事看出趋势"},
+    {"text":"一箭双雕","exp":"一事两得"},
+    {"text":"举一反三","exp":"触类旁通"},
+    {"text":"百发百中","exp":"命中率极高"},
+    {"text":"手不释卷","exp":"勤学好读"},
+    {"text":"博古通今","exp":"知识渊博"},
+    {"text":"德才兼备","exp":"品德与才能兼备"},
+    {"text":"精益求精","exp":"不断完善提高"},
+    {"text":"不屈不挠","exp":"意志坚强"},
+    {"text":"锲而不舍","exp":"持之以恒"},
+    {"text":"同舟共济","exp":"齐心协力"},
+    {"text":"齐心协力","exp":"团结合作"},
+    {"text":"聚沙成塔","exp":"积少成多"},
+    {"text":"滴水穿石","exp":"坚持终得成功"},
+    {"text":"居安思危","exp":"未雨绸缪"},
+    {"text":"防微杜渐","exp":"防范于未然"},
+    {"text":"未雨绸缪","exp":"事先准备"},
+    {"text":"厉兵秣马","exp":"积极准备"},
+    {"text":"披荆斩棘","exp":"克服困难"},
+    {"text":"奋发图强","exp":"发奋进取"},
+    {"text":"志存高远","exp":"立志远大"},
+    {"text":"脚踏实地","exp":"做事踏实稳重"},
+    {"text":"胸有成竹","exp":"心中有数"},
+    {"text":"开卷有益","exp":"读书有益"},
+    {"text":"循序渐进","exp":"逐步推进"},
+    {"text":"温故知新","exp":"复习有新得"},
+    {"text":"学而不厌","exp":"勤奋好学"},
+    {"text":"虚心求教","exp":"谦逊请教"},
+    {"text":"任重道远","exp":"任务艰巨"},
+    {"text":"精打细算","exp":"细致计划"}
+  ],
+  "english_spell_words": {
+    "easy": ["milk","bread","rain","sun","tree","phone","table","chair","window","room"],
+    "medium": ["energy","nature","health","culture","travel","forest","planet","river","future","music"],
+    "hard": ["innovation","sustainability","communication","responsibility","productivity","determination","imagination","cooperation","motivation","education"]
+  },
+  "en_dialog": {
+    "easy": [
+      {"q":"A: How old are you? B: ____","opts":["I am ten.","Good morning.","I am fine."],"ans":"I am ten.","tip":"回答年龄"},
+      {"q":"A: Where is the book? B: ____","opts":["It is on the table.","I am reading.","Because it is late."],"ans":"It is on the table.","tip":"回答位置"}
+    ],
+    "medium": [
+      {"q":"A: How do you go to school? B: ____","opts":["I go by bike.","I am a bike.","It is sunny."],"ans":"I go by bike.","tip":"交通方式"},
+      {"q":"A: What subject do you like? B: ____","opts":["I like science.","I am science.","Because science."],"ans":"I like science.","tip":"表达喜好"}
+    ],
+    "hard": [
+      {"q":"A: Could you tell me the way to the museum? B: ____","opts":["Go straight and turn left.","Because I am busy.","I don’t know why."],"ans":"Go straight and turn left.","tip":"给出路线"}
+    ]
+  },
+  "idioms": {
+    "easy": [
+      {"q":"( )举( )得：做一件事达到两个目的","opts":["一,两","一,三","再,二"],"ans":"一,两","exp":"一举两得"},
+      {"q":"吾日( )( )：形容勤于自我检查","opts":["三,省","三,思","五,省"],"ans":"三,省","exp":"吾日三省"},
+      {"q":"( )人不( )：勤于教导从不厌烦","opts":["诲,倦","教,烦","训,累"],"ans":"诲,倦","exp":"诲人不倦"}
+    ],
+    "medium": [
+      {"q":"行色( )( )：形容行走匆忙、神色紧张","opts":["匆,匆","忙,忙","慌,慌"],"ans":"匆,匆","exp":"行色匆匆"},
+      {"q":"( )( )户晓：大家都知道","opts":["家,喻","人,知","众,闻"],"ans":"家,喻","exp":"家喻户晓"},
+      {"q":"苦思( )( )：形容深思熟虑","opts":["冥,想","细,想","深,想"],"ans":"冥,想","exp":"苦思冥想"}
+    ],
+    "hard": [
+      {"q":"( )以( )人：以宽容的态度对待别人","opts":["宽,待","严,律","己,及"],"ans":"宽,待","exp":"宽以待人"},
+      {"q":"( )（ ）难返：比喻一旦走上歧途难以回头","opts":["覆,水","覆,舟","破,镜"],"ans":"覆,水","exp":"覆水难返"},
+      {"q":"( )（ ）可危：形容局势或生命非常危险","opts":["岌,岌","急,急","奇,危"],"ans":"岌,岌","exp":"岌岌可危"}
+    ]
+  },
+  "collocations": {
+    "easy": [
+      {"q":"完成（ ）","opts":["作业","蓝色","天气"],"ans":"作业","tip":"固定搭配：完成作业"},
+      {"q":"关爱（ ）","opts":["他人","衣服","颜色"],"ans":"他人","tip":"固定搭配：关爱他人"}
+    ],
+    "medium": [
+      {"q":"培养（ ）","opts":["习惯","温度","水位"],"ans":"习惯","tip":"固定搭配：培养习惯"}
+    ],
+    "hard": [
+      {"q":"增强（ ）","opts":["责任感","身高","字号"],"ans":"责任感","tip":"固定搭配：增强责任感"}
+    ]
+  },
+  "science_quiz": {
+    "easy": [
+      {"q":"太阳的能量主要来自？","opts":["核聚变","燃烧","摩擦"],"ans":"核聚变","exp":"太阳核心的氢核聚变"}
+    ],
+    "medium": [
+      {"q":"下列哪项不属于行星？","opts":["月球","地球","火星"],"ans":"月球","exp":"月球是地球的卫星"}
+    ],
+    "hard": [
+      {"q":"串联电阻的总阻值？","opts":["相加","相减","取最大"],"ans":"相加","exp":"总阻=各阻之和"}
+    ]
+  },
+  "math_pattern": {
+    "easy": [ {"seq":[10,20,30,40],"ans":50,"opts":[45,50,55]} ],
+    "medium": [ {"seq":[2,6,10,14],"ans":18,"opts":[18,20,22]} ],
+    "hard": [ {"seq":[1,4,9,16],"ans":25,"opts":[24,25,26]} ]
+  },
+  "math_apply": {
+    "easy": [ {"q":"一本书有80页，小明每天看20页，几天看完？","ans":4,"hints":["总页数：80","每天：20","除法：80÷20=4"],"explain":"总量÷每天=天数"} ],
+    "medium": [ {"q":"每袋苹果重3千克，5袋一共多少千克？","ans":15,"hints":["每袋：3","袋数：5","3×5=15"],"explain":"单位量×数量"} ],
+    "hard": [ {"q":"火车每小时行驶90千米，3.5小时行驶多少千米？","ans":315,"hints":["每小时：90","时间：3.5","90×3.5=315"],"explain":"速度×时间"} ]
+  },
+  "trash_items": [
+    {"text":"旧报纸","type":"recycle"},{"text":"菜叶","type":"kitchen"},{"text":"过期药品","type":"hazard"},{"text":"灰尘","type":"other"}
+  ],
+  "knowledge": [
+    {"id":"math-place","title":"位值与进位","category":"数学基础","content":"十进制：每向左一位价值×10；进位规则：满十进一。"},
+    {"id":"math-mul","title":"乘法巧算","category":"数学基础","content":"凑整法、拆分法、交换律、结合律配合使用提高速度。"},
+    {"id":"math-div","title":"除法估算","category":"数学基础","content":"四舍五入估计被除数与除数接近的整十数，提高计算效率。"},
+    {"id":"cn-pinyin","title":"声母韵母与整体认读音节","category":"语文基础","content":"掌握23个声母、24个韵母与整体认读音节如zhi、chi、shi等。"},
+    {"id":"cn-idiom-1","title":"常用成语辨析（一）","category":"语文基础","content":"‘亡羊补牢’与‘亡羊补篱’区别：常用‘牢’。避免望文生义。"},
+    {"id":"en-phonics","title":"自然拼读规则","category":"英语基础","content":"开音节、闭音节、辅音连缀、字母组合发音（sh、ch、th）。"},
+    {"id":"en-sight","title":"高频词100","category":"英语基础","content":"a, an, the, is, are, you, I, he, she, it, we, they 等常用词。"},
+    {"id":"sci-water","title":"水循环","category":"科普常识","content":"蒸发→凝结→降水→径流/渗透，形成水的循环。"},
+    {"id":"sci-planet","title":"八大行星顺序","category":"科普常识","content":"水、金、地、火、木、土、天王、海王（由近到远）。"},
+    {"id":"safe-internet","title":"网络安全小贴士","category":"安全与健康","content":"不泄露个人信息，不随意点击不明链接，安装防护软件。"},
+    {"id":"safe-eyes","title":"护眼习惯","category":"安全与健康","content":"“20-20-20”规则：每20分钟看20英尺远处20秒，保持良好坐姿。"},
+    {"id":"math-fractions","title":"分数的基本性质","category":"数学基础","content":"分子分母同时乘或除以同一非零数，分数大小不变。"},
+    {"id":"math-geometry","title":"基本几何图形","category":"数学基础","content":"点、线、角、三角形、四边形、圆；常见性质与周长/面积公式。"},
+    {"id":"cn-synonym","title":"近义词与反义词","category":"语文基础","content":"近义表达与相反表达的辨析，提高语感与写作表达能力。"},
+    {"id":"cn-write","title":"标点符号用法","category":"语文基础","content":"句号、逗号、顿号、分号、冒号、引号、括号、破折号与省略号。"},
+    {"id":"en-tenses","title":"一般现在时与进行时","category":"英语基础","content":"一般现在时表达习惯事实；进行时表达正在发生的动作。"},
+    {"id":"en-modal","title":"常用情态动词","category":"英语基础","content":"can, may, must, should 等表达能力、许可、义务、建议。"},
+    {"id":"sci-energy","title":"能量形式与转化","category":"科普常识","content":"动能、势能、热能、电能、光能等相互转化与守恒。"},
+    {"id":"sci-safety","title":"实验室安全基础","category":"科普常识","content":"佩戴护具、规范加热、正确处置事故、禁止吃喝与打闹。"},
+    {"id":"safe-sleep","title":"睡眠与作息","category":"安全与健康","content":"儿童建议10小时左右睡眠，固定作息，提高学习效率。"}
+  ]
+}
